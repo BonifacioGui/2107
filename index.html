@@ -1,13 +1,49 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>2107</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2107 · O jardim dos vagalumes</title>
+<style>
+body{margin:0;background:#10112c}
+#garden{position:fixed;inset:0;color:#fff4dc;font:16px system-ui;user-select:none;touch-action:none}
+#garden canvas{width:100%;height:100%;display:block}
+#garden button,#garden a{font:600 14px system-ui;color:inherit;cursor:pointer;text-decoration:none}
+#garden button{border:1px solid #ffefd25c;background:#171533cc;border-radius:40px;padding:12px 22px}
+#garden button:hover,#garden button:focus-visible{border-color:white;filter:brightness(1.15)}
+#garden .gold{background:#ffdc90;color:#30192f;border:0;padding:15px 32px}
+#garden header,#garden footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#garden header{top:4%}
+#garden footer{bottom:4%;justify-content:center}
+#garden section{position:absolute;top:40%;left:26%;transform:translate(-50%,-50%);width:min(46%,510px);text-align:center;text-shadow:0 3px 18px #15112f}
+#garden h1{font:normal clamp(68px,10vw,164px)/1 Georgia;margin:8px 0 0;letter-spacing:-.06em}
+#garden h2{font:italic normal clamp(23px,3vw,40px)/1.1 Georgia;margin:6px 0 26px}
+#garden small{letter-spacing:3px;font:bold 11px system-ui;color:#ffdf9e}
+#garden article{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(78%,440px);padding:30px 24px;background:#19162efa;border:1px solid #eec38a66;border-radius:22px;text-align:center;box-shadow:0 0 0 100vmax #0a051a77}
+#garden p{font:21px/1.45 Georgia}
+#garden [hidden]{display:none}
+#garden .hint{background:#15122dd9;padding:10px 17px;border-radius:30px;font-size:14px;text-align:center}
+@media(max-aspect-ratio:1/1){#garden section{top:32%;left:50%;width:96%}#garden h1{font-size:94px}}
+@media(max-height:500px){#garden h1{font-size:68px}#garden section{top:42%}#garden h2{margin:4px 0 12px}#garden article{padding:15px}#garden p{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<main id="garden">
+<canvas aria-label="Livinha e Percy no jardim ao luar"></canvas>
+<header><small>21 · 07 · 2027</small><a href="?ano=2026">Revisitar 2026 ↗</a></header>
+<section><small>PARA LIVINHA</small><h1>2107</h1><h2>O jardim dos vagalumes</h2><button class="gold" id="start">Entrar no jardim</button></section>
+<footer hidden></footer>
+<article hidden role="dialog" aria-modal="true" aria-label="Bilhete" aria-live="polite"></article>
+</main>
+<script type="module">
+if(new URLSearchParams(location.search).get('ano')==='2026'){
+  document.querySelector('#garden').remove()
+  document.querySelector('style').remove()
+  import('./src/main.jsx')
+}else{
+  import('./src/jardim.js')
+}
+</script>
+</body>
 </html>
