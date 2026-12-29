@@ -25,6 +25,16 @@ body{margin:0;background:#10112c}
 #garden .hint{background:#15122dd9;padding:10px 17px;border-radius:30px;font-size:14px;text-align:center}
 @media(max-aspect-ratio:1/1){#garden section{top:32%;left:50%;width:96%}#garden h1{font-size:94px}}
 @media(max-height:500px){#garden h1{font-size:68px}#garden section{top:42%}#garden h2{margin:4px 0 12px}#garden article{padding:15px}#garden p{font-size:18px}}
+#garden #chapter{display:block;margin:12px auto 0;background:#191534c9}
+#garden article{max-height:76dvh;overflow:auto;touch-action:pan-y}
+#garden article button{margin:4px}
+#garden footer.roofs button{display:none}
+@media(pointer:coarse),(hover:none){
+ #garden footer.roofs button{display:block;font-size:20px;min-height:56px;min-width:64px;touch-action:none}
+ #garden footer.roofs .gold{margin-left:auto}
+ #garden footer.roofs span{display:none}
+}
+@media(max-height:500px){#garden #chapter{margin-top:5px;padding:8px 16px}#garden section{top:49%}}
 </style>
 </head>
 <body>
@@ -32,7 +42,7 @@ body{margin:0;background:#10112c}
 <main id="garden">
 <canvas aria-label="Livinha e Percy no jardim ao luar"></canvas>
 <header><small>21 · 07 · 2027</small><a href="?ano=2026">Revisitar 2026 ↗</a></header>
-<section><small>PARA LIVINHA</small><h1>2107</h1><h2>O jardim dos vagalumes</h2><button class="gold" id="start">Entrar no jardim</button></section>
+<section><small>PARA LIVINHA</small><h1>2107</h1><h2>O jardim dos vagalumes</h2><button class="gold" id="start">Entrar no jardim</button><button id="chapter">Capítulo I · Telhados →</button></section>
 <footer hidden></footer>
 <article hidden role="dialog" aria-modal="true" aria-label="Bilhete" aria-live="polite"></article>
 </main>
