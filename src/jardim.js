@@ -1,3 +1,4 @@
+import { rooftops } from './telhados.js'
 const $ = selector => document.querySelector('#garden '+selector)
 const canvas = $('canvas'), ctx = canvas.getContext('2d')
 const header = $('header'), footer = $('footer'), panel = $('article')
@@ -34,8 +35,27 @@ function resize(){
 }
 resize()
 window.addEventListener('resize',resize)
+let city=false
 const start=$('#start')
-if(count) start.textContent=count===3?'Rever a carta':'Continuar a aventura'
+const chapter=rooftops({ctx,oval,glow,rand,livia,percy,header,footer,dialog,letter:finish,home})
+function home(){
+  city=false
+  mode='menu'
+  panel.hidden=footer.hidden=true
+  header.hidden=$('section').hidden=false
+  footer.className=''
+  header.innerHTML='<small>21 · 07 · 2027</small>'+archive
+  start.textContent=count===3?'Rever o jardim':count?'Continuar no jardim':'Entrar no jardim'
+}
+const archive=$('header a')?.outerHTML||''
+function enterCity(){
+  city=true
+  $('section').hidden=true
+  held.clear()
+  chapter.intro()
+}
+$('#chapter').onclick=enterCity
+if(count) start.textContent=count===3?'Rever o jardim':'Continuar a aventura'
 function play(){
   mode='play'
   panel.hidden=true
@@ -53,9 +73,12 @@ function begin(){
   cat=x-72
   heading=1
   play()
-  if(count===3) finish()
+
 }
-start.onclick=begin
+start.onclick=()=>{
+  if(count===3)count=0
+  begin()
+}
 function dialog(label,title,body,action,next){
   mode='dialog'
   footer.hidden=header.hidden=true
@@ -69,15 +92,15 @@ function pause(){
   dialog('2107','Uma pausa','Percy guarda seu lugar.','Continuar',play)
 }
 function finish(){
-  dialog('21 DE JULHO DE 2027','Feliz aniversário, Livinha!','Ainda quero passar muitos aniversários inventando um mundo novo só pra ver você sorrir quando ele se abre.<br><br>Com amor, Gui','Jogar de novo',()=>{count=0;save();begin()})
+  dialog('21 DE JULHO DE 2027','Feliz aniversário, Livinha!','Ainda quero passar muitos aniversários inventando um mundo novo só pra ver você sorrir quando ele se abre.<br><br>Com amor, Gui','Voltar ao menu',home)
 }
 function read(){
   if(mode!=='play'||!near)return
   const [,title,body]=notes[count]
-  dialog('BILHETE 0'+(count+1),title,body,count===2?'Abrir a carta':'Guardar bilhete',()=>{
+  dialog('BILHETE 0'+(count+1),title,body,count===2?'Seguir para a cidade':'Guardar bilhete',()=>{
     count++
     save()
-    if(count===3)finish()
+    if(count===3)enterCity()
     else play()
   })
 }
@@ -120,7 +143,7 @@ function glow(a,b,r,c){
   g.addColorStop(1,'transparent')
   oval(a,b,r,r,g)
 }
-const rand=i=>Math.abs(Math.sin(i*324.53+72.9)*1347)%1
+function rand(i){return Math.abs(Math.sin(i*324.53+72.9)*1347)%1}
 function background(t){
   const sky=ctx.createLinearGradient(0,0,0,ground)
   ;['#101133','#302861','#83578b','#f48b86','#ffcc93'].forEach((c,i)=>sky.addColorStop(i/4,c))
@@ -179,6 +202,7 @@ let last=0
 function frame(ms){
   const dt=Math.min(.05,(ms-last)/1000),t=ms/1000
   last=ms
+  if(city){chapter.draw(dt,w);requestAnimationFrame(frame);return}
   let walking=false,running=false
   if(mode==='menu'){
     cam=0;x=w*.7;cat=x-79
